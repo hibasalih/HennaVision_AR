@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HennaVision AR</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HennaVision <span>AR</span></div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('gallery')">Gallery</button>
+        <button onclick="showPage('studio')">Design Studio</button>
+        <button onclick="showPage('ar')">AR Try-On</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>Experience Henna in Augmented Reality</h1>
+
+            <p>
+                Choose beautiful henna designs, customize your own
+                patterns and visualize them on your hand using AR.
+            </p>
+
+            <button class="primary"
+                    onclick="showPage('gallery')">
+                Explore Designs
+            </button>
+
+            <button onclick="showPage('studio')">
+                Create Your Design
+            </button>
+        </div>
+
+        <h2>Project Features</h2>
+
+        <div class="feature-grid">
+            <article>
+                <h3>Henna Gallery</h3>
+                <p>Explore different henna patterns.</p>
+            </article>
+
+            <article>
+                <h3>Design Studio</h3>
+                <p>Create customized henna designs.</p>
+            </article>
+
+            <article>
+                <h3>AR Try-On</h3>
+                <p>Preview henna designs on your hand.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="page">
+        <h1>Henna Design Gallery</h1>
+        <p>Select a design to preview it on your hand.</p>
+
+        <div class="gallery-grid">
+
+            <article class="design-card">
+    <img src="{{ url_for('static', filename='motifs/mandala.png') }}" alt="Mandala Henna">
+    <h3>Mandala Design</h3>
+    <button onclick="selectDesign('mandala')">Try This Design</button>
+</article>
+
+<article class="design-card">
+    <img src="{{ url_for('static', filename='motifs/flower.png') }}" alt="Floral Henna">
+    <h3>Floral Design</h3>
+    <button onclick="selectDesign('flower')">Try This Design</button>
+</article>
+
+<article class="design-card">
+    <img src="{{ url_for('static', filename='motifs/leaves.png') }}" alt="Leaf Henna">
+    <h3>Leaf Design</h3>
+    <button onclick="selectDesign('leaves')">Try This Design</button>
+</article>
+
+<article class="design-card">
+    <img src="{{ url_for('static', filename='motifs/peacock.png') }}" alt="Peacock Henna">
+    <h3>Peacock Design</h3>
+    <button onclick="selectDesign('peacock')">Try This Design</button>
+</article>
+
+            <article class="design-card">
+                <div class="motif-art">✿</div>
+                <h3>Floral Design</h3>
+                <button onclick="selectDesign('flower')">
+                    Try This Design
+                </button>
+            </article>
+
+            <article class="design-card">
+                <div class="motif-art">❧</div>
+                <h3>Leaf Design</h3>
+                <button onclick="selectDesign('leaves')">
+                    Try This Design
+                </button>
+            </article>
+
+            <article class="design-card">
+                <div class="motif-art">♕</div>
+                <h3>Peacock Design</h3>
+                <button onclick="selectDesign('peacock')">
+                    Try This Design
+                </button>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- DESIGN STUDIO -->
+    <section id="studio" class="page">
+        <h1>Custom Henna Design Studio</h1>
+
+        <p>Combine different motifs to create your own pattern.</p>
+
+        <div class="design-workspace">
+
+    <div class="motif-tools">
+        <h2>Choose Your Motifs</h2>
+
+        <label for="studioPlacement">Snap selected motif to</label>
+        <select id="studioPlacement" onchange="if(this.value){placeSelectedMotif(this.value); this.value='';}">
+            <option value="">Choose a hand area</option>
+            <option value="palm">Palm</option>
+            <option value="thumb">Thumb</option>
+            <option value="index">Index finger</option>
+            <option value="middle">Middle finger</option>
+            <option value="ring">Ring finger</option>
+            <option value="little">Little finger</option>
+        </select>
+
+        <button onclick="addMotif('mandala')">Add Mandala</button>
+        <button onclick="addMotif('flower')">Add Flower</button>
+        <button onclick="addMotif('leaves')">Add Leaves</button>
+        <button onclick="addMotif('peacock')">Add Peacock</button>
+    </div>
+
+    <div class="editor-area">
+        <h2>Your Design Canvas</h2>
+
+        <div class="editor-canvas-container">
+    <img
+        id="handImage"
+        src="{{ url_for('static', filename='images/left_hand.png') }}"
+        alt="Left hand"
+    >
+
+    <canvas
+    id="designCanvas"
+    width="462"
+    height="688"
+></canvas>
+</div>
+    </div>
+
+    <div class="editor-controls">
+
+    <h3>Adjust Selected Motif</h3>
+
+    <label for="sizeSlider">Size</label>
+    <input
+        type="range"
+        id="sizeSlider"
+        min="30"
+        max="300"
+        value="140"
+        oninput="changeMotifSize(this.value)"
+    >
+
+    <label for="rotationSlider">Rotation: <span id="rotationValue">0°</span></label>
+    <input
+        type="range"
+        id="rotationSlider"
+        min="0"
+        max="360"
+        value="0"
+        oninput="rotateMotif(this.value)"
+    >
+
+    <button onclick="deleteMotif()">Delete Selected</button>
+    <button onclick="saveDesign()">Save Design</button>
+    <button class="primary" onclick="previewDesignInAR()">Preview Full-Hand Design in AR</button>
+
+</div>
+
+</div>
+    </section>
+
+    <!-- AR TRY ON -->
+    <section id="ar" class="page">
+        <h1>AR Henna Try-On</h1>
+
+        <p>Show your hand to the camera. The selected design will follow your palm; show your palm clearly for best tracking.</p>
+
+        <div class="camera-container">
+            <video id="cameraVideo" autoplay playsinline></video>
+            <canvas id="arCanvas"></canvas>
+        </div>
+
+        <p id="arStatus">Camera is not started.</p>
+
+        <label for="arTargetRegion">Place selected motif on</label>
+        <select id="arTargetRegion" onchange="setARTargetRegion(this.value)">
+            <option value="palm">Palm</option>
+            <option value="thumb">Thumb</option>
+            <option value="index">Index finger</option>
+            <option value="middle">Middle finger</option>
+            <option value="ring">Ring finger</option>
+            <option value="little">Little finger</option>
+        </select>
+
+        <label for="arSizeSlider">Design size: <span id="arSizeValue">100%</span></label>
+        <input id="arSizeSlider" type="range" min="0.6" max="1.6" step="0.05" value="1" oninput="adjustARSize(this.value)">
+
+        <button class="primary" onclick="startAR()">
+            Start Camera
+        </button>
+
+        <button onclick="stopAR()">
+            Stop Camera
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p>HennaVision AR | Augmented Reality Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
